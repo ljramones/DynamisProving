@@ -8,7 +8,7 @@
     <maven.compiler.release>25</maven.compiler.release>
     <maven.compiler.enablePreview>true</maven.compiler.enablePreview>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <meshforge.version>2.0.0-SNAPSHOT</meshforge.version>
+    <meshforge.version>2.0.0-alpha.3</meshforge.version>
     <texture.version>0.1.0</texture.version>
   </properties>
   <dependencies>

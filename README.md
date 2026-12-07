@@ -4,7 +4,7 @@ DynamisProving cooks the Crytek / Morgan McGuire Sponza with MeshForge and Dynam
 
 ## Cook and view
 
-Use JDK 25, Maven, Python 3.11 or later, Node 24 and Khronos KTX-Software 4.4.2. For development, install MeshForge main locally with its published peer dependencies. Install DynamisTexture from the digest-pinned bundle. CI installs all Dynamis libraries from verified GitHub bundles into a fresh Maven repository.
+Use JDK 25, Maven, Python 3.11 or later, Node 24 and Khronos KTX-Software 4.4.2. The showcase pins MeshForge 2.0.0-alpha.3 and DynamisTexture 0.1.0. Set `MAVEN_REPOSITORY` to a fresh Maven repository and run `scripts/ci-dependencies.sh` to install the checksum-verified bundles. Set `MAVEN_OPTS="-Dmaven.repo.local=$MAVEN_REPOSITORY"` for the build. CI uses the same bundles.
 
 ```sh
 scripts/showcase.sh target/first
@@ -23,10 +23,10 @@ The fixture fetch verifies all 57 files against the checked-in SHA-256 manifest.
 
 ```sh
 python3 scripts/scorecard.py --cook target/first --hashes target/cook.sha256 \
-  --meshforge-revision 3319b75c8f6064fcabc005283a89cfeaffdf6ecd \
+  --meshforge-revision 4910738fc2f90a1b82e69c5101491c5bd707cd00 \
   --texture-revision fe268b840a19394b936720d6f364a7054d0d956e
 ```
 
-The example uses the bake-15 development commit. CI reads its reference commits from the release pins. The script fetches the two comparison tools, builds their native reference and compiles the small showcase adapters against the resolved bundles. Set `MAVEN_REPOSITORY` to the Maven repository used for the build. Use `--timings` on the shared M4 Max to add CPU encode times and geometry wall times under the benchmark lock. The hosted Linux job omits timings.
+The example uses the A4 release tag’s reference tools. CI reads its reference commits from the release pins. The script fetches the two comparison tools, builds their native reference and compiles the small showcase adapters against the resolved bundles. Set `MAVEN_REPOSITORY` to the Maven repository used for the build. Use `--timings` on the shared M4 Max to add CPU encode times and geometry wall times under the benchmark lock. The hosted Linux job omits timings.
 
 To recapture the review images, serve the viewer and launch Chrome with a separate profile and a loopback debugging port. Pass that Chrome endpoint, the viewer URL and the destination to `node scripts/capture.mjs`.
