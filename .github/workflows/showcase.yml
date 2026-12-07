@@ -1,0 +1,47 @@
+name: Sponza showcase
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readers-and-published-peers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Test the readers and verify the published peer bundles
+        run: |
+          node --test tests/*.test.mjs
+          MAVEN_REPOSITORY=$(mktemp -d) scripts/ci-dependencies.sh peers
+  cook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Khronos KTX 4.4.2
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o ktx.deb https://github.com/KhronosGroup/KTX-Software/releases/download/v4.4.2/KTX-Software-4.4.2-Linux-x86_64.deb
+          echo 'ca635ed489d8bf54fac8d7687056c651193de0740830a7738cc034adc63e3027  ktx.deb' | sha256sum -c -
+          sudo apt-get install -y ./ktx.deb
+      - name: Build, cook twice, validate and score
+        run: MAVEN_REPOSITORY=$(mktemp -d) scripts/ci.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sponza-review
+          path: |
+            target/cook.sha256
+            target/review
+            target/viewer
