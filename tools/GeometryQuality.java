@@ -27,10 +27,10 @@ public final class GeometryQuality {
         byte[] asset = Files.readAllBytes(Path.of(args[1]));
         var decoded = MgiPackedMeshCodec.read(asset);
         var packed = decoded.mesh();
-        var baked = Pipelines.realtime(MeshLoaders.defaults().load(input));
+        var options = RealtimeOptions.builder().lodChain(LodOptions.DEFAULT).build();
+        var baked = Pipelines.realtime(MeshLoaders.defaults().load(input), options);
         var base = new MilestoneCompare.Groups(baked.indicesOrNull(), baked.submeshes());
-        var withLods = MeshPipeline.run(baked, Ops.lodChain(LodOptions.DEFAULT));
-        var serialized = MgiPackedMeshCodec.write(MeshPacker.pack(withLods, Packers.realtimeWithMeshlets()), decoded.bounds());
+        var serialized = MgiPackedMeshCodec.write(MeshPacker.pack(baked, Packers.realtimeWithMeshlets()), decoded.bounds());
         if (!Arrays.equals(asset, serialized)) throw new IllegalStateException("Comparison mesh differs from cooked MGI");
 
         int vc = packed.vertexCount();
@@ -67,15 +67,14 @@ public final class GeometryQuality {
         var surface = new SurfaceMetrics.Surface(xyz, base.indices(), attribute(baked, AttributeSemantic.NORMAL, 3),
                 attribute(baked, AttributeSemantic.UV, 2));
         try (var ref = new MilestoneCompare.Reference(surface, baked)) {
-            ref.compareLevels(base, withLods.lodLevels());
+            ref.compareLevels(base, baked.lodLevels());
             if (!Boolean.parseBoolean(args[2])) return;
             double javaCook = Compare.medianMs(() -> MeshPacker.pack(
-                    MeshPipeline.run(baked, Ops.lodChain(LodOptions.DEFAULT)), Packers.realtimeWithMeshlets()));
+                    MeshPipeline.run(baked, Ops.lodChain(LodOptions.DEFAULT), Ops.optimizeOverdraw(1.05f)), Packers.realtimeWithMeshlets()));
             double nativeCook = Compare.medianMs(() -> {
                 ReferenceGeometry.lods(ref, baked);
                 ReferenceGeometry.cluster(Compare.meshopt(base.indices(), xyz, vc, base.ranges(), false), base.ranges());
             });
-            var options = RealtimeOptions.builder().lodChain(LodOptions.DEFAULT).build();
             double full = Compare.medianMs(() -> {
                 var mesh = Pipelines.realtime(MeshLoaders.defaults().load(input), options);
                 MgiPackedMeshCodec.write(MeshPacker.pack(mesh, Packers.realtimeWithMeshlets()), mesh.boundsOrNull().aabb());

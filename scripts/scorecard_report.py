@@ -66,7 +66,7 @@ def write_report(args, scene, quality, geometry):
             raise ValueError("Missing geometry times")
         table(["Geometry operation", "Wall time (ms)"], [
             ["MeshForge OBJ import through packed MGI serialization", t[1]],
-            ["MeshForge prepared mesh through LOD generation and packing with meshlets", t[2]],
+            ["MeshForge cooked base through LOD regeneration, overdraw and packing with meshlets", t[2]],
             ["meshoptimizer prepared mesh through LOD generation, cache/fetch and material meshlets with bounds", t[3]]])
     textures(args, scene, lookup, encoders, paragraph, table)
     rows = []
