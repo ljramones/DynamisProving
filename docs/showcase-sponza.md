@@ -1,8 +1,8 @@
 # Sponza showcase
 
-The Crytek / McGuire Sponza cook contains 192,498 vertices, 393 material draws, 5 LODs and 27 BC7 textures. MeshForge bake 15 wrote MGI 2.1.
+The Crytek / McGuire Sponza cook contains 192,498 vertices, 393 material draws, 5 LODs and 27 BC7 textures. MeshForge bake 16 wrote MGI 2.1.
 
-[Geometry reference tools](https://github.com/ljramones/MeshForge/tree/3319b75c8f6064fcabc005283a89cfeaffdf6ecd/tools/benchmarks/meshopt-compare) · [Texture reference tools](https://github.com/ljramones/DynamisTexture/tree/fe268b840a19394b936720d6f364a7054d0d956e/tools/bc7-compare)
+[Geometry reference tools](https://github.com/ljramones/MeshForge/tree/4910738fc2f90a1b82e69c5101491c5bd707cd00/tools/benchmarks/meshopt-compare) · [Texture reference tools](https://github.com/ljramones/DynamisTexture/tree/fe268b840a19394b936720d6f364a7054d0d956e/tools/bc7-compare)
 
 ## Geometry
 
@@ -10,30 +10,30 @@ Both paths start from the realtime base, preserve each material boundary and clu
 
 | Cook | FIFO16 ACMR | Overfetch | Overdraw | Meshlets | Cone rejection |
 |---|---|---|---|---|---|
-| MeshForge | 0.908 | 1.001 | 1.950 | 3608 | 7.58650% |
-| meshoptimizer | 0.873 | 1.000 | 1.961 | 3614 | 7.39100% |
+| MeshForge | 0.916 | 1.002 | 1.950 | 3614 | 7.65100% |
+| meshoptimizer | 0.872 | 1.001 | 1.961 | 3614 | 7.42800% |
 
 Accumulated error uses model units. Sampled bidirectional Hausdorff values are fractions of the base bounding-box diagonal.
 
 | LOD | Cook | Triangles | Accumulated error | Hausdorff max | Hausdorff RMS |
 |---|---|---|---|---|---|
 | 0 | Both | 262,267 | 0 | 0 | 0 |
-| 1 | MeshForge | 134,298 | 837.8977 | 0.04054112 | 0.001109453 |
-| 1 | meshoptimizer | 134,301 | 837.8977 | 0.04004375 | 0.0007873369 |
-| 2 | MeshForge | 71,996 | 1006.354 | 0.04376399 | 0.002167338 |
-| 2 | meshoptimizer | 71,991 | 1001.088 | 0.04434022 | 0.002071900 |
-| 3 | MeshForge | 43,469 | 1034.649 | 0.04372190 | 0.002266435 |
-| 3 | meshoptimizer | 43,422 | 1032.833 | 0.04284274 | 0.002173794 |
-| 4 | MeshForge | 29,875 | 1034.649 | 0.04372190 | 0.002710973 |
-| 4 | meshoptimizer | 29,875 | 1657.692 | 0.04284274 | 0.003284507 |
+| 1 | MeshForge | 134,298 | 837.8977 | 0.04004375 | 0.0007871910 |
+| 1 | meshoptimizer | 134,292 | 837.8977 | 0.04007089 | 0.0007811389 |
+| 2 | MeshForge | 71,996 | 1006.354 | 0.04377675 | 0.002070802 |
+| 2 | meshoptimizer | 72,013 | 1001.088 | 0.04434022 | 0.002077221 |
+| 3 | MeshForge | 43,469 | 1034.649 | 0.04372190 | 0.002183028 |
+| 3 | meshoptimizer | 43,400 | 1032.833 | 0.04284274 | 0.002188828 |
+| 4 | MeshForge | 29,875 | 1034.649 | 0.04372190 | 0.002612800 |
+| 4 | meshoptimizer | 29,820 | 1657.692 | 0.04284274 | 0.003221191 |
 
 Timed on Apple M4 Max, macOS 27.0.1, openjdk version "25.0.4" 2026-07-21 LTS, under the shared benchmark lock. Geometry times are medians of seven runs after three warmups.
 
 | Geometry operation | Wall time (ms) |
 |---|---|
-| MeshForge OBJ import through packed MGI serialization | 805.297 |
-| MeshForge prepared mesh through LOD generation and packing with meshlets | 629.034 |
-| meshoptimizer prepared mesh through LOD generation, cache/fetch and material meshlets with bounds | 427.580 |
+| MeshForge OBJ import through packed MGI serialization | 800.751 |
+| MeshForge cooked base through LOD regeneration, overdraw and packing with meshlets | 648.959 |
+| meshoptimizer prepared mesh through LOD generation, cache/fetch and material meshlets with bounds | 435.385 |
 
 ## Textures
 
@@ -43,33 +43,33 @@ Encode times sum single-worker CPU seconds over each mip chain. Java measures Bc
 
 | Texture | Usage | Dimensions | Mips | ktx validate | DynamisTexture CPU s | bc7enc_rdo CPU s |
 |---|---|---|---|---|---|---|
-| background.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 3.978929 | 0.542065 |
-| chain_texture.ktx2 | COLOR_CUTOUT | 256 × 1024 | 11 | Pass | 0.793513 | 0.173197 |
-| floor_gloss-linear.ktx2 | DATA | 1024 × 1024 | 11 | Pass | 2.358647 | 0.711031 |
-| lion.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 3.547722 | 0.616359 |
-| spnza_bricks_a_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.536391 | 0.734280 |
-| spnza_bricks_a_spec-linear.ktx2 | DATA | 1024 × 1024 | 11 | Pass | 4.017035 | 0.621413 |
-| sponza_arch_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 3.569841 | 0.601519 |
-| sponza_ceiling_a_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.729742 | 0.762252 |
-| sponza_column_a_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.514689 | 0.661129 |
-| sponza_column_b_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.663815 | 0.782303 |
-| sponza_column_c_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.555619 | 0.761624 |
-| sponza_curtain_blue_diff.ktx2 | COLOR | 2048 × 2048 | 12 | Pass | 17.770067 | 3.007203 |
-| sponza_curtain_diff.ktx2 | COLOR | 2048 × 2048 | 12 | Pass | 18.188528 | 3.053019 |
-| sponza_curtain_green_diff.ktx2 | COLOR | 2048 × 2048 | 12 | Pass | 18.244827 | 2.984211 |
-| sponza_details_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.349335 | 0.568839 |
-| sponza_fabric_blue_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.636032 | 0.780037 |
-| sponza_fabric_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.564840 | 0.777170 |
-| sponza_fabric_green_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.540130 | 0.783115 |
-| sponza_flagpole_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 3.637337 | 0.524602 |
-| sponza_floor_a_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.702247 | 0.779955 |
-| sponza_roof_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.488262 | 0.756857 |
-| sponza_thorn_diff.ktx2 | COLOR_CUTOUT | 512 × 512 | 10 | Pass | 0.621492 | 0.183019 |
-| vase_dif.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.527337 | 0.673250 |
-| vase_hanging-linear.ktx2 | DATA | 1024 × 1024 | 11 | Pass | 4.391204 | 0.542853 |
-| vase_hanging.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.378755 | 0.543637 |
-| vase_plant.ktx2 | COLOR_CUTOUT | 1024 × 1024 | 11 | Pass | 2.630147 | 0.570043 |
-| vase_round.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.405750 | 0.703869 |
+| background.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 3.977295 | 0.538625 |
+| chain_texture.ktx2 | COLOR_CUTOUT | 256 × 1024 | 11 | Pass | 0.750611 | 0.173885 |
+| floor_gloss-linear.ktx2 | DATA | 1024 × 1024 | 11 | Pass | 2.341206 | 0.705018 |
+| lion.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 3.598475 | 0.617400 |
+| spnza_bricks_a_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.651367 | 0.748650 |
+| spnza_bricks_a_spec-linear.ktx2 | DATA | 1024 × 1024 | 11 | Pass | 4.096459 | 0.625666 |
+| sponza_arch_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 3.634755 | 0.611579 |
+| sponza_ceiling_a_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.832701 | 0.767034 |
+| sponza_column_a_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.570360 | 0.660371 |
+| sponza_column_b_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.736466 | 0.784422 |
+| sponza_column_c_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.605015 | 0.762484 |
+| sponza_curtain_blue_diff.ktx2 | COLOR | 2048 × 2048 | 12 | Pass | 18.109316 | 3.018671 |
+| sponza_curtain_diff.ktx2 | COLOR | 2048 × 2048 | 12 | Pass | 18.564346 | 3.074592 |
+| sponza_curtain_green_diff.ktx2 | COLOR | 2048 × 2048 | 12 | Pass | 18.484809 | 2.990429 |
+| sponza_details_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.399129 | 0.568572 |
+| sponza_fabric_blue_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.703736 | 0.789642 |
+| sponza_fabric_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.640510 | 0.783591 |
+| sponza_fabric_green_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.615860 | 0.782812 |
+| sponza_flagpole_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 3.669657 | 0.527861 |
+| sponza_floor_a_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.757108 | 0.780807 |
+| sponza_roof_diff.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.540159 | 0.757795 |
+| sponza_thorn_diff.ktx2 | COLOR_CUTOUT | 512 × 512 | 10 | Pass | 0.623749 | 0.182502 |
+| vase_dif.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.539384 | 0.671873 |
+| vase_hanging-linear.ktx2 | DATA | 1024 × 1024 | 11 | Pass | 4.331456 | 0.540561 |
+| vase_hanging.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.356842 | 0.536722 |
+| vase_plant.ktx2 | COLOR_CUTOUT | 1024 × 1024 | 11 | Pass | 2.595794 | 0.557248 |
+| vase_round.ktx2 | COLOR | 1024 × 1024 | 11 | Pass | 4.359182 | 0.693405 |
 
 <details><summary>background.ktx2 · 11 mips</summary>
 
@@ -865,10 +865,10 @@ Encode times sum single-worker CPU seconds over each mip chain. Java measures Bc
 | OBJ | 1 | 21,109,957 |
 | MTL | 1 | 6,723 |
 | PNG, all supplied | 54 | 74,764,098 |
-| MGI | 1 | 13,957,483 |
+| MGI | 1 | 13,958,831 |
 | KTX2 | 27 | 48,246,928 |
 
-Two fresh cooks matched for every file. SHA-256 of the sorted hash list is 41fad52d25e749d7b0e56adaa3b2c767adc605fb039ed326bfd70cea07b79db7. [Per-file hashes](evidence/cook.sha256) · [Geometry measurements](evidence/geometry.txt)
+Two fresh cooks matched for every file. SHA-256 of the sorted hash list is 133f11087e396cbef467ffdcfd2f14904c1d3532c973367c8d42f50eb7ebf4eb. [Per-file hashes](evidence/cook.sha256) · [Geometry measurements](evidence/geometry.txt)
 
 ## Material inputs
 
