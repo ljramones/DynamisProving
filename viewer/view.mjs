@@ -1,4 +1,5 @@
 import {loadScene} from "./scene.mjs";
+import {checkMaterials} from "./material-check.mjs";
 import {uploadTexture} from "./ktx2.mjs";
 
 const canvas = document.querySelector("canvas");
@@ -24,7 +25,8 @@ struct Vertex { @builtin(position) clip: vec4f, @location(0) normal: vec3f,
     var v: Vertex;
     v.clip = vec4f(dot(d,camera.right.xyz)*camera.options.x, dot(d,camera.up.xyz)*camera.options.y,
         z * 10000.0 / 9999.0 - 10000.0 / 9999.0, z);
-    v.normal=n.xyz; v.uv=vec2f(uv.x,1.0-uv.y); v.id=id;
+    // The OBJ importer has already converted V to the texture origin.
+    v.normal=n.xyz; v.uv=uv; v.id=id;
     return v;
 }
 fn palette(id:u32) -> vec3f {
@@ -96,6 +98,7 @@ async function start() {
             {binding:0,resource:file?gpuTextures.get(file):white},{binding:1,resource:sampler},
             {binding:2,resource:{buffer:tint}}]}));
     }
+    await checkMaterials(device, pipeline, format, attributes, mesh.stride, uniforms, cameraGroup, groups);
     const vb=gpuBuffer(device,"Packed vertices",GPUBufferUsage.VERTEX,mesh.vb);
     const ib=mesh.levels.map(level=>gpuBuffer(device,"LOD indices",GPUBufferUsage.INDEX,level.indices.bytes));
     mesh.levels.forEach((level,i)=>lod.add(new Option(String(i),String(i))));
