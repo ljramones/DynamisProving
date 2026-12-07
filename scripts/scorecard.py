@@ -55,8 +55,10 @@ def lwjgl_classpath():
             jar = repo / "org/lwjgl" / name / "3.4.1" / (name + "-3.4.1" + suffix + ".jar")
             if not jar.is_file():
                 coordinate = f"org.lwjgl:{name}:3.4.1" + (":jar:" + classifier if classifier else "")
-                run("mvn", "-N", "-q", f"-Dmaven.repo.local={repo}", "org.apache.maven.plugins:maven-dependency-plugin:3.11.0:get",
-                    "-Dartifact=" + coordinate, "-Dtransitive=false")
+                with tempfile.TemporaryDirectory() as standalone:
+                    run("mvn", "-N", "-q", f"-Dmaven.repo.local={repo}",
+                        "org.apache.maven.plugins:maven-dependency-plugin:3.11.0:get",
+                        "-Dartifact=" + coordinate, "-Dtransitive=false", cwd=standalone)
             jars.append(str(jar))
     return os.pathsep.join(jars)
 

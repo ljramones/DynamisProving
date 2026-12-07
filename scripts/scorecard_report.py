@@ -40,7 +40,7 @@ def write_report(args, scene, quality, geometry):
     paragraph("## Geometry")
     paragraph("Both paths start from the realtime base, preserve each material boundary and cluster at 64 vertices "
               "and 124 triangles per meshlet. Native cone weight is zero. Each analyzer sees its clustered index order. "
-              "Cone rejection uses 200,000 seeded camera/meshlet pairs.")
+              "Overfetch uses the reference analyzer’s 32-byte vertex stride. Cone rejection uses 200,000 seeded camera/meshlet pairs.")
     metrics = re.findall(r"^(MeshForge|meshoptimizer) metrics acmr\(fifo16\)=([\d.]+).*?overfetch=([\d.]+)  overdraw=([\d.]+) meshlets=(\d+) cone_percent=([\d.]+)$", geometry, re.M)
     if len(metrics) != 2:
         raise ValueError("Missing geometry metrics")
