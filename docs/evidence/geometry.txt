@@ -1,0 +1,19 @@
+MeshForge metrics acmr(fifo16)=0.916 atvr=1.247  mfAcmr(lru32)=0.844  overfetch=1.002  overdraw=1.950 meshlets=3614 cone_percent=7.65100
+meshoptimizer metrics acmr(fifo16)=0.872 atvr=1.188  mfAcmr(lru32)=0.798  overfetch=1.001  overdraw=1.961 meshlets=3614 cone_percent=7.42800
+verified_lod=1 draws=393 stalls=137 crc32c=46232372
+verified_lod=2 draws=393 stalls=215 crc32c=822affd1
+verified_lod=3 draws=393 stalls=282 crc32c=4d9c831d
+verified_lod=4 draws=393 stalls=291 crc32c=8bf0a73d
+lod1 fraction=0.5000
+MeshForge     triangles=134298 accumulated_error=837.8977 hausdorff_max=0.04004375 hausdorff_rms=0.0007871910
+meshoptimizer triangles=134292 accumulated_error=837.8977 hausdorff_max=0.04007089 hausdorff_rms=0.0007811389
+lod2 fraction=0.2500
+MeshForge     triangles=71996 accumulated_error=1006.354 hausdorff_max=0.04377675 hausdorff_rms=0.002070802
+meshoptimizer triangles=72013 accumulated_error=1001.088 hausdorff_max=0.04434022 hausdorff_rms=0.002077221
+lod3 fraction=0.1250
+MeshForge     triangles=43469 accumulated_error=1034.649 hausdorff_max=0.04372190 hausdorff_rms=0.002183028
+meshoptimizer triangles=43400 accumulated_error=1032.833 hausdorff_max=0.04284274 hausdorff_rms=0.002188828
+lod4 fraction=0.0625
+MeshForge     triangles=29875 accumulated_error=1034.649 hausdorff_max=0.04372190 hausdorff_rms=0.002612800
+meshoptimizer triangles=29820 accumulated_error=1657.692 hausdorff_max=0.04284274 hausdorff_rms=0.003221191
+timing_ms meshforge_obj_to_mgi=800.751 meshforge_lods_pack=648.959 meshopt_lods_cache_meshlets=435.385
